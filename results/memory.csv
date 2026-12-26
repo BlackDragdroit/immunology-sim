@@ -1,0 +1,55 @@
+experiment,case,measure,mean,margin
+second infection,"The same, no memory",ticks to clear,97.4300,9.7860
+second infection,"The same, memory",ticks to clear,58.0900,8.4083
+second infection,"A relative (10% of bits differ), no memory",ticks to clear,79.4350,7.3520
+second infection,"A relative (10% of bits differ), memory",ticks to clear,56.6600,5.7436
+second infection,"Unrelated, no memory",ticks to clear,102.1900,10.0655
+second infection,"Unrelated, memory",ticks to clear,96.8150,11.7379
+mutation rate,"Fixed: all given the original pathogen's markers, 0",cleared,1.0000,0.0000
+mutation rate,"Fixed: all given the original pathogen's markers, 0",healthy killed,0.0315,0.0107
+mutation rate,"Fixed: all given the original pathogen's markers, 0",score,0.9685,0.0107
+mutation rate,"Fixed: all given the original pathogen's markers, 0.01",cleared,0.9950,0.0098
+mutation rate,"Fixed: all given the original pathogen's markers, 0.01",healthy killed,0.0318,0.0107
+mutation rate,"Fixed: all given the original pathogen's markers, 0.01",score,0.9632,0.0149
+mutation rate,"Fixed: all given the original pathogen's markers, 0.03",cleared,0.5950,0.0682
+mutation rate,"Fixed: all given the original pathogen's markers, 0.03",healthy killed,0.0355,0.0121
+mutation rate,"Fixed: all given the original pathogen's markers, 0.03",score,0.5595,0.0700
+mutation rate,"Fixed: all given the original pathogen's markers, 0.1",cleared,0.0000,0.0000
+mutation rate,"Fixed: all given the original pathogen's markers, 0.1",healthy killed,0.0443,0.0148
+mutation rate,"Fixed: all given the original pathogen's markers, 0.1",score,-0.0443,0.0148
+mutation rate,"Fixed: all given the original pathogen's markers, 0.2",cleared,0.0000,0.0000
+mutation rate,"Fixed: all given the original pathogen's markers, 0.2",healthy killed,0.0445,0.0150
+mutation rate,"Fixed: all given the original pathogen's markers, 0.2",score,-0.0445,0.0150
+mutation rate,"Varied: random receptors, 0",cleared,1.0000,0.0000
+mutation rate,"Varied: random receptors, 0",healthy killed,0.0189,0.0005
+mutation rate,"Varied: random receptors, 0",score,0.9811,0.0005
+mutation rate,"Varied: random receptors, 0.01",cleared,0.9800,0.0195
+mutation rate,"Varied: random receptors, 0.01",healthy killed,0.0199,0.0008
+mutation rate,"Varied: random receptors, 0.01",score,0.9601,0.0201
+mutation rate,"Varied: random receptors, 0.03",cleared,0.9500,0.0303
+mutation rate,"Varied: random receptors, 0.03",healthy killed,0.0212,0.0009
+mutation rate,"Varied: random receptors, 0.03",score,0.9288,0.0310
+mutation rate,"Varied: random receptors, 0.1",cleared,0.9700,0.0237
+mutation rate,"Varied: random receptors, 0.1",healthy killed,0.0212,0.0007
+mutation rate,"Varied: random receptors, 0.1",score,0.9488,0.0242
+mutation rate,"Varied: random receptors, 0.2",cleared,0.9950,0.0098
+mutation rate,"Varied: random receptors, 0.2",healthy killed,0.0202,0.0004
+mutation rate,"Varied: random receptors, 0.2",score,0.9748,0.0099
+threshold,8,cleared,1.0000,0.0000
+threshold,8,healthy killed,0.2037,0.0011
+threshold,8,score,0.7963,0.0011
+threshold,9,cleared,1.0000,0.0000
+threshold,9,healthy killed,0.0996,0.0010
+threshold,9,score,0.9004,0.0010
+threshold,10,cleared,0.9800,0.0195
+threshold,10,healthy killed,0.0383,0.0008
+threshold,10,score,0.9417,0.0196
+threshold,11,cleared,0.4200,0.0686
+threshold,11,healthy killed,0.0241,0.0023
+threshold,11,score,0.3959,0.0701
+threshold,12,cleared,0.0000,0.0000
+threshold,12,healthy killed,0.0102,0.0011
+threshold,12,score,-0.0102,0.0011
+threshold,13,cleared,0.0000,0.0000
+threshold,13,healthy killed,0.0004,0.0001
+threshold,13,score,-0.0004,0.0001

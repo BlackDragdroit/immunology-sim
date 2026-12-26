@@ -1,0 +1,108 @@
+# Milestone 4: a mutating pathogen, machines that learn and remember, and a second infection.
+# Only the values marked with >> differ from default.toml.
+# Same seed + same settings = exactly the same run.
+seed = 1021               # >> a world in which memory does about what it does on average
+
+[world]
+size = 128                # grid is size x size squares, edges wrap around
+healthy_variation = 0.05  # chance that a healthy cell's marker bit differs from the template
+template = "random"       # the healthy pattern: "random" or two 16-bit numbers
+
+[pathogen]
+growth_rate = 0.08        # chance per tick of spreading into a random neighbouring square
+disguise = 8              # bits per marker (0-16) copied from the healthy template;
+                          # the others are random and match half the time by luck
+mutation_rate = 0.01      # >> chance for each marker bit to flip when a pathogen copies itself
+patch_radius = 3          # size of the starting infection
+markers = "random"        # "random" or two 16-bit numbers
+
+[machine]
+count = 500               # one dose, no refills
+release_tick = 20         # the defender arrives late, once the infection is established
+rule = "AND"              # >> ONE, OR, AND
+threshold = 10            # >> how many of 16 bits must agree for a receptor to match
+# "copy_pathogen" is the milestone 1 cheat: the defender already knows its enemy.
+# "varied": every machine gets its own random receptors, like real T cells.
+# Or give two 16-bit numbers, for example [0xA3F0, 0x1C2B].
+receptors = "varied"      # >>
+
+# Design budget: these three shares must add up to 1.
+speed_share = 0.25
+lifetime_share = 0.25
+accuracy_share = 0.50
+
+# What a share of 0 and a share of 1 buys. Values in between are linear.
+[budget]
+speed = [1.0, 9.0]        # steps per tick
+lifetime = [50, 650]      # ticks
+misread = [0.10, 0.0]     # chance of misreading each bit
+
+# Alarm signals. Every healthy cell destroyed by pathogens releases one unit of signal,
+# which drifts outwards and fades. Machines walk towards it. Cells killed by machines
+# stay silent, like the quiet cell death that real immune cells trigger.
+[alarm]
+enabled = true            # false: machines wander blindly, as before
+range = 8.0               # squares over which a steady signal drops to roughly a third
+fade = 0.02               # share of the signal that disappears per tick
+follow = 0.5              # chance that a step follows the signal; other steps are random
+detection = 0.001         # weaker signals than this are not noticed
+
+# How machines adapt during an infection. Needs the alarm. All switched off here;
+# config/memory.toml switches it on.
+[learning]
+self_margin = 3           # only for "varied": machines that come within this many bits of
+                          # attacking the healthy pattern are thrown away before release
+multiply = 2.0            # >> copies a machine makes of itself per attack inside an alarm zone
+danger = 0.01             # signal needed for an alarm zone
+max_copies = 2000         # >> room for this many copies in addition to the released machines
+remember = 0.3            # >> chance that a machine that attacked inside an alarm zone stays
+                          # as a resting memory machine when its lifetime is over
+travel = 0.1              # chance per tick that a resting machine moves to a random place
+
+[second_infection]
+enabled = true            # >> true: a second infection, with a fresh dose release_tick ticks later
+tick = 400                # when it arrives
+change = 0.0              # chance for each marker bit to differ from the first pathogen
+markers = "from_first"    # "from_first", "new" (an unrelated pathogen) or two 16-bit numbers
+
+# A bare surface in the middle of healthy tissue, and a race to cover it. While this is on,
+# the infection starts as single pathogens (bacteria) scattered over the implant, not as a patch.
+[implant]
+enabled = false           # true: switches the implant on
+radius = 40               # squares; must be below half of world.size
+bacteria = 20             # single pathogens on the surface at the start
+body_cells = 20           # single healthy cells on the surface at the start
+cell_growth = 0.08        # chance per tick of growing into a random neighbouring square, if empty
+invasion = 0.2            # how easily pathogens overrun a healthy cell, compared with taking an
+                          # empty square (1 = just as easily, 0 = never)
+slime_neighbours = 4      # a pathogen on the implant with this many pathogens around it (of 8)
+                          # sits under slime, a biofilm
+shield = 0.95             # chance that the slime stops an attack
+
+[run]
+max_ticks = 800           # >> both infections together
+
+# score = infection cleared (1 or 0) - penalty * fraction of healthy cells killed
+[scoring]
+penalty = 1.0             # how bad it is to kill healthy cells: a value judgement
+worlds = 200              # worlds per design; more worlds means less luck in the result
+
+# Training (train.py). All worlds share one healthy template, like one body.
+[families]
+count = 3                 # pathogen families to train on
+member_variation = 0.05   # chance that a member's marker bit differs from its family's pattern
+training_members = 10     # per family, used in training
+unseen_members = 10       # per family, only used for testing
+unseen_families = 30      # one pathogen each from completely new families, only for testing
+
+[training]
+generations = 40
+population = 60           # designs per generation
+survivors = 12            # the best designs, which are kept and copied with changes
+worlds = 30               # worlds per design in each generation
+world_size = 64           # smaller worlds train faster; machines per square stay the same
+# Changes made when a design is copied:
+bit_flip = 0.04           # chance for each receptor bit to flip
+threshold_step = 0.3      # chance to move the threshold by 1
+rule_change = 0.05        # chance to pick a new rule
+budget_step = 0.05        # typical shift of each budget share

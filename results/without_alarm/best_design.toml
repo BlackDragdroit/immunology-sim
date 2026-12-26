@@ -1,0 +1,54 @@
+# Written by train.py: the evolved design against a pathogen it never met in training.
+seed = 12
+
+[world]
+size = 128
+healthy_variation = 0.05
+template = [56506, 61731]
+
+[pathogen]
+growth_rate = 0.08
+disguise = 8
+mutation_rate = 0.0
+patch_radius = 3
+markers = [32720, 61683]
+
+[machine]
+count = 500
+release_tick = 20
+rule = "ONE"
+threshold = 9
+receptors = [31564, 63911]
+speed_share = 0.44299972201838084
+lifetime_share = 0.16945646149551868
+accuracy_share = 0.3875438164861004
+
+[budget]
+speed = [1.0, 9.0]
+lifetime = [50, 650]
+misread = [0.1, 0.0]
+
+[run]
+max_ticks = 400
+
+[scoring]
+penalty = 1.0
+worlds = 200
+
+[families]
+count = 3
+member_variation = 0.05
+training_members = 10
+unseen_members = 10
+unseen_families = 30
+
+[training]
+generations = 40
+population = 60
+survivors = 12
+worlds = 30
+world_size = 64
+bit_flip = 0.04
+threshold_step = 0.3
+rule_change = 0.05
+budget_step = 0.05

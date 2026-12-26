@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Artificial immune system</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23123244'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23ff6b2c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="icon-play" viewBox="0 0 20 20"><path d="M6 3.8v12.4L16.2 10z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-step" viewBox="0 0 20 20"><path d="M5 4.6v10.8L13 10zM16 4.5v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 20 20"><path d="M4.2 11.2A6 6 0 1 0 6 5.6L4 7.4M4 3.4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 20 20"><path d="M4.5 10h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-fit" viewBox="0 0 20 20"><path d="M4 7.5V4h3.5M12.5 4H16v3.5M16 12.5V16h-3.5M7.5 16H4v-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 20 20"><path d="M7.5 4.5 4 8l3.5 3.5M4.4 8H12a4 4 0 0 1 0 8H8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 20 20"><path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 20 20"><path d="M3 6.5h6M14 6.5h3M3 13.5h3M11 13.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.5" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="13.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <header>
+    <button type="button" id="toggle-settings" aria-controls="settings" aria-expanded="true"><svg><use href="#icon-settings"/></svg>Settings</button>
+    <h1>Artificial immune system</h1>
+    <div id="scenarios" role="group" aria-label="Scenario"></div>
+    <select id="own" aria-label="Your own scenarios" hidden></select>
+    <nav id="views" aria-label="View">
+      <button type="button" value="watch">Watch</button>
+      <button type="button" value="compare">Compare</button>
+      <button type="button" value="experiment">Experiment</button>
+      <button type="button" value="train">Train</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="settings" aria-label="Settings">
+      <div id="settings-top">
+        <div id="editing" role="group" aria-label="Whose settings to change" hidden>
+          <span>Settings of</span>
+          <button type="button"><b class="letter A">A</b></button>
+          <button type="button"><b class="letter B">B</b></button>
+        </div>
+        <div class="buttons">
+          <button type="button" id="save">Save as</button>
+          <button type="button" id="reset">Reset all</button>
+          <button type="button" id="delete" hidden>Delete</button>
+        </div>
+        <form id="save-form" hidden>
+          <label for="name">Name of your scenario</label>
+          <input id="name" type="text" maxlength="40" required autocomplete="off" spellcheck="false">
+          <div class="buttons">
+            <button type="submit" class="main">Save</button>
+            <button type="button" id="save-cancel">Cancel</button>
+          </div>
+        </form>
+        <div id="delete-form" hidden>
+          <p></p>
+          <div class="buttons">
+            <button type="button" id="delete-yes" class="danger">Delete</button>
+            <button type="button" id="delete-no">Keep it</button>
+          </div>
+        </div>
+        <p id="settings-message" role="status" hidden></p>
+        <p id="training-note" class="help" hidden>Dimmed settings play no role here. Training finds them by itself or makes its own.</p>
+        <p id="restart-note" class="help"><svg aria-hidden="true"><use href="#icon-restart"/></svg> needs a restart. Everything else changes while the simulation runs.</p>
+      </div>
+      <div id="groups"></div>
+      <div id="settings-bottom" hidden>
+        <p role="status"></p>
+        <button type="button" id="apply" class="main">Restart now</button>
+      </div>
+    </section>
+
+    <div id="stage">
+      <div id="sides"></div>
+      <div id="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoom-in" class="icon" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#icon-plus"/></svg></button>
+        <button type="button" id="zoom-out" class="icon" title="Zoom out (-)" aria-label="Zoom out"><svg><use href="#icon-minus"/></svg></button>
+        <button type="button" id="zoom-fit" class="icon" title="Show everything (0)" aria-label="Show everything"><svg><use href="#icon-fit"/></svg></button>
+      </div>
+    </div>
+
+    <aside id="side">
+      <section id="inspector" aria-label="Close-up" hidden>
+        <div class="inspector-top">
+          <b class="letter"></b>
+          <span class="swatch"></span>
+          <h2></h2>
+          <button type="button" id="inspector-close" class="icon" title="Close (Escape)" aria-label="Close"><svg><use href="#icon-close"/></svg></button>
+        </div>
+        <div class="body"></div>
+      </section>
+
+      <section id="match" hidden>
+        <h2>What is different</h2>
+        <p id="same" class="help">Nothing yet. Change a setting of B.</p>
+        <dl id="differences"></dl>
+        <h2>Which one is better?</h2>
+      </section>
+
+      <div id="about">
+        <p id="summary"></p>
+        <p id="hint" class="help">Click a cell or a machine in the world to see how machines decide.</p>
+      </div>
+
+      <section id="implant" hidden>
+        <h2>Who holds the implant</h2>
+        <div id="implant-bar" aria-hidden="true"><i class="healthy"></i><i class="pathogen"></i></div>
+        <dl id="implant-shares"></dl>
+      </section>
+
+      <section>
+        <h2 id="when">In the world now</h2>
+        <dl id="legend"></dl>
+      </section>
+
+      <section>
+        <dl id="score"></dl>
+      </section>
+
+      <section>
+        <h2>Since the start</h2>
+        <dl id="totals"></dl>
+      </section>
+    </aside>
+
+    <div id="experiment" class="lab" hidden></div>
+    <div id="train" class="lab" hidden></div>
+
+    <div id="problem" role="alert" hidden>
+      <p></p>
+      <button type="button" id="retry">Try again</button>
+    </div>
+  </main>
+
+  <footer>
+    <div id="buttons">
+      <button type="button" id="play" class="icon" title="Play or pause (Space)"><svg><use href="#icon-pause"/></svg></button>
+      <button type="button" id="step" class="icon" title="One tick (Right arrow)" aria-label="One tick"><svg><use href="#icon-step"/></svg></button>
+      <button type="button" id="restart" class="icon" title="Restart with the current settings (R)" aria-label="Restart with the current settings"><svg><use href="#icon-restart"/></svg></button>
+    </div>
+    <div id="time">
+      <p><span id="phase" aria-live="polite"></span><span id="tick"></span></p>
+      <div id="timeline" role="progressbar" aria-label="Progress of the run" aria-valuemin="0"><i></i></div>
+      <div id="marks" aria-hidden="true"></div>
+    </div>
+    <label id="speed-label" for="speed">
+      <span>Speed</span>
+      <input id="speed" type="range" min="0" step="1" title="Speed (Up and Down arrows)">
+      <output id="speed-value" for="speed"></output>
+    </label>
+  </footer>
+</body>
+</html>

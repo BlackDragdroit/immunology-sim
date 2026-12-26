@@ -1,0 +1,5 @@
+# Exact versions, so the same seed gives the same run on another machine.
+numpy==2.4.6
+numba==0.68.1
+matplotlib==3.11.2
+pytest==9.2.0

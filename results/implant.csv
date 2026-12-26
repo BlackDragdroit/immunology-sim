@@ -1,0 +1,181 @@
+experiment,line,value,measure,mean,margin
+race,With machines,,covered,0.9797,0.0140
+race,With machines,,bacteria,0.0778,0.0104
+race,With machines,,cleared,0.7600,0.0841
+race,With machines,,killed,0.1645,0.0144
+race,With machines,,score,0.5955,0.0909
+race,Without machines,,covered,0.1560,0.0096
+race,Without machines,,bacteria,0.5278,0.0070
+race,Without machines,,cleared,0.0000,0.0000
+race,Without machines,,killed,0.0000,0.0000
+race,Without machines,,score,0.0000,0.0000
+bacteria at the start,With machines,5,covered,0.9869,0.0070
+bacteria at the start,With machines,5,bacteria,0.0288,0.0045
+bacteria at the start,With machines,5,cleared,0.7200,0.0884
+bacteria at the start,With machines,5,killed,0.1082,0.0113
+bacteria at the start,With machines,5,score,0.6118,0.0949
+bacteria at the start,With machines,20,covered,0.9797,0.0140
+bacteria at the start,With machines,20,bacteria,0.0778,0.0104
+bacteria at the start,With machines,20,cleared,0.7600,0.0841
+bacteria at the start,With machines,20,killed,0.1645,0.0144
+bacteria at the start,With machines,20,score,0.5955,0.0909
+bacteria at the start,With machines,60,covered,0.9480,0.0275
+bacteria at the start,With machines,60,bacteria,0.1622,0.0213
+bacteria at the start,With machines,60,cleared,0.5900,0.0969
+bacteria at the start,With machines,60,killed,0.1740,0.0140
+bacteria at the start,With machines,60,score,0.4160,0.1051
+bacteria at the start,With machines,150,covered,0.9399,0.0295
+bacteria at the start,With machines,150,bacteria,0.2215,0.0249
+bacteria at the start,With machines,150,cleared,0.5700,0.0975
+bacteria at the start,With machines,150,killed,0.1643,0.0123
+bacteria at the start,With machines,150,score,0.4057,0.1057
+bacteria at the start,Without machines,5,covered,0.5619,0.0139
+bacteria at the start,Without machines,5,bacteria,0.2270,0.0086
+bacteria at the start,Without machines,5,cleared,0.0000,0.0000
+bacteria at the start,Without machines,5,killed,0.0000,0.0000
+bacteria at the start,Without machines,5,score,0.0000,0.0000
+bacteria at the start,Without machines,20,covered,0.1560,0.0096
+bacteria at the start,Without machines,20,bacteria,0.5278,0.0070
+bacteria at the start,Without machines,20,cleared,0.0000,0.0000
+bacteria at the start,Without machines,20,killed,0.0000,0.0000
+bacteria at the start,Without machines,20,score,0.0000,0.0000
+bacteria at the start,Without machines,60,covered,0.0161,0.0022
+bacteria at the start,Without machines,60,bacteria,0.7577,0.0037
+bacteria at the start,Without machines,60,cleared,0.0000,0.0000
+bacteria at the start,Without machines,60,killed,0.0000,0.0000
+bacteria at the start,Without machines,60,score,0.0000,0.0000
+bacteria at the start,Without machines,150,covered,0.0008,0.0002
+bacteria at the start,Without machines,150,bacteria,0.8656,0.0016
+bacteria at the start,Without machines,150,cleared,0.0000,0.0000
+bacteria at the start,Without machines,150,killed,0.0000,0.0000
+bacteria at the start,Without machines,150,score,0.0000,0.0000
+body cells at the start,With machines,0,covered,0.8765,0.0228
+body cells at the start,With machines,0,bacteria,0.2461,0.0125
+body cells at the start,With machines,0,cleared,0.1100,0.0616
+body cells at the start,With machines,0,killed,0.1454,0.0110
+body cells at the start,With machines,0,score,-0.0354,0.0656
+body cells at the start,With machines,20,covered,0.9797,0.0140
+body cells at the start,With machines,20,bacteria,0.0778,0.0104
+body cells at the start,With machines,20,cleared,0.7600,0.0841
+body cells at the start,With machines,20,killed,0.1645,0.0144
+body cells at the start,With machines,20,score,0.5955,0.0909
+body cells at the start,With machines,100,covered,0.9949,0.0078
+body cells at the start,With machines,100,bacteria,0.0224,0.0052
+body cells at the start,With machines,100,cleared,0.9000,0.0591
+body cells at the start,With machines,100,killed,0.1345,0.0103
+body cells at the start,With machines,100,score,0.7655,0.0650
+body cells at the start,With machines,500,covered,0.9996,0.0008
+body cells at the start,With machines,500,bacteria,0.0070,0.0012
+body cells at the start,With machines,500,cleared,0.9700,0.0336
+body cells at the start,With machines,500,killed,0.0967,0.0080
+body cells at the start,With machines,500,score,0.8733,0.0381
+body cells at the start,Without machines,0,covered,0.0969,0.0075
+body cells at the start,Without machines,0,bacteria,0.6284,0.0064
+body cells at the start,Without machines,0,cleared,0.0000,0.0000
+body cells at the start,Without machines,0,killed,0.0000,0.0000
+body cells at the start,Without machines,0,score,0.0000,0.0000
+body cells at the start,Without machines,20,covered,0.1560,0.0096
+body cells at the start,Without machines,20,bacteria,0.5278,0.0070
+body cells at the start,Without machines,20,cleared,0.0000,0.0000
+body cells at the start,Without machines,20,killed,0.0000,0.0000
+body cells at the start,Without machines,20,score,0.0000,0.0000
+body cells at the start,Without machines,100,covered,0.2702,0.0094
+body cells at the start,Without machines,100,bacteria,0.3891,0.0054
+body cells at the start,Without machines,100,cleared,0.0000,0.0000
+body cells at the start,Without machines,100,killed,0.0000,0.0000
+body cells at the start,Without machines,100,score,0.0000,0.0000
+body cells at the start,Without machines,500,covered,0.3996,0.0093
+body cells at the start,Without machines,500,bacteria,0.2678,0.0048
+body cells at the start,Without machines,500,cleared,0.0000,0.0000
+body cells at the start,Without machines,500,killed,0.0000,0.0000
+body cells at the start,Without machines,500,score,0.0000,0.0000
+arrival of the machines,With slime,20,covered,0.9797,0.0140
+arrival of the machines,With slime,20,bacteria,0.0778,0.0104
+arrival of the machines,With slime,20,cleared,0.7600,0.0841
+arrival of the machines,With slime,20,killed,0.1645,0.0144
+arrival of the machines,With slime,20,score,0.5955,0.0909
+arrival of the machines,With slime,100,covered,0.9818,0.0126
+arrival of the machines,With slime,100,bacteria,0.0833,0.0099
+arrival of the machines,With slime,100,cleared,0.6300,0.0951
+arrival of the machines,With slime,100,killed,0.1624,0.0134
+arrival of the machines,With slime,100,score,0.4676,0.1036
+arrival of the machines,With slime,200,covered,0.9697,0.0155
+arrival of the machines,With slime,200,bacteria,0.1357,0.0116
+arrival of the machines,With slime,200,cleared,0.6100,0.0961
+arrival of the machines,With slime,200,killed,0.1663,0.0136
+arrival of the machines,With slime,200,score,0.4437,0.1027
+arrival of the machines,With slime,300,covered,0.9403,0.0224
+arrival of the machines,With slime,300,bacteria,0.2135,0.0119
+arrival of the machines,With slime,300,cleared,0.4500,0.0980
+arrival of the machines,With slime,300,killed,0.1561,0.0113
+arrival of the machines,With slime,300,score,0.2939,0.1023
+arrival of the machines,Without slime,20,covered,0.9929,0.0058
+arrival of the machines,Without slime,20,bacteria,0.0387,0.0036
+arrival of the machines,Without slime,20,cleared,0.7700,0.0829
+arrival of the machines,Without slime,20,killed,0.1499,0.0143
+arrival of the machines,Without slime,20,score,0.6201,0.0901
+arrival of the machines,Without slime,100,covered,0.9956,0.0036
+arrival of the machines,Without slime,100,bacteria,0.0409,0.0031
+arrival of the machines,Without slime,100,cleared,0.7300,0.0875
+arrival of the machines,Without slime,100,killed,0.1332,0.0127
+arrival of the machines,Without slime,100,score,0.5968,0.0939
+arrival of the machines,Without slime,200,covered,0.9921,0.0040
+arrival of the machines,Without slime,200,bacteria,0.0779,0.0037
+arrival of the machines,Without slime,200,cleared,0.5300,0.0983
+arrival of the machines,Without slime,200,killed,0.1474,0.0153
+arrival of the machines,Without slime,200,score,0.3826,0.1040
+arrival of the machines,Without slime,300,covered,0.9848,0.0068
+arrival of the machines,Without slime,300,bacteria,0.1450,0.0053
+arrival of the machines,Without slime,300,cleared,0.4200,0.0972
+arrival of the machines,Without slime,300,killed,0.1432,0.0110
+arrival of the machines,Without slime,300,score,0.2768,0.1013
+invasion,With machines,0.0,covered,0.6564,0.0080
+invasion,With machines,0.0,bacteria,0.2945,0.0066
+invasion,With machines,0.0,cleared,0.0000,0.0000
+invasion,With machines,0.0,killed,0.0196,0.0005
+invasion,With machines,0.0,score,-0.0196,0.0005
+invasion,With machines,0.1,covered,0.9705,0.0120
+invasion,With machines,0.1,bacteria,0.1033,0.0098
+invasion,With machines,0.1,cleared,0.3000,0.0903
+invasion,With machines,0.1,killed,0.1469,0.0111
+invasion,With machines,0.1,score,0.1531,0.0940
+invasion,With machines,0.2,covered,0.9797,0.0140
+invasion,With machines,0.2,bacteria,0.0778,0.0104
+invasion,With machines,0.2,cleared,0.7600,0.0841
+invasion,With machines,0.2,killed,0.1645,0.0144
+invasion,With machines,0.2,score,0.5955,0.0909
+invasion,With machines,0.5,covered,0.9134,0.0420
+invasion,With machines,0.5,bacteria,0.0904,0.0215
+invasion,With machines,0.5,cleared,0.7800,0.0816
+invasion,With machines,0.5,killed,0.1795,0.0172
+invasion,With machines,0.5,score,0.6005,0.0944
+invasion,With machines,1.0,covered,0.7272,0.0809
+invasion,With machines,1.0,bacteria,0.1798,0.0428
+invasion,With machines,1.0,cleared,0.6400,0.0946
+invasion,With machines,1.0,killed,0.2001,0.0162
+invasion,With machines,1.0,score,0.4399,0.1070
+threshold,With machines,8,covered,0.9992,0.0010
+threshold,With machines,8,bacteria,0.0333,0.0024
+threshold,With machines,8,cleared,0.9800,0.0276
+threshold,With machines,8,killed,0.3179,0.0125
+threshold,With machines,8,score,0.6621,0.0339
+threshold,With machines,9,covered,0.9992,0.0012
+threshold,With machines,9,bacteria,0.0443,0.0037
+threshold,With machines,9,cleared,0.9700,0.0336
+threshold,With machines,9,killed,0.2199,0.0126
+threshold,With machines,9,score,0.7501,0.0394
+threshold,With machines,10,covered,0.9797,0.0140
+threshold,With machines,10,bacteria,0.0778,0.0104
+threshold,With machines,10,cleared,0.7600,0.0841
+threshold,With machines,10,killed,0.1645,0.0144
+threshold,With machines,10,score,0.5955,0.0909
+threshold,With machines,11,covered,0.6572,0.0439
+threshold,With machines,11,bacteria,0.2609,0.0236
+threshold,With machines,11,cleared,0.0000,0.0000
+threshold,With machines,11,killed,0.1014,0.0089
+threshold,With machines,11,score,-0.1014,0.0089
+threshold,With machines,12,covered,0.2106,0.0168
+threshold,With machines,12,bacteria,0.4956,0.0121
+threshold,With machines,12,cleared,0.0000,0.0000
+threshold,With machines,12,killed,0.0130,0.0038
+threshold,With machines,12,score,-0.0130,0.0038
